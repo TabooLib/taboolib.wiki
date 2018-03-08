@@ -15,6 +15,7 @@
     + [Title](#title)
     + [Action](#action)
     + [Json](#json)
+    + [Sound](#sound)
   + [PlaceholderAPI](#placeholderapi)
   + [错误代码](#错误代码)
 + [插件命令](#插件命令)
@@ -24,11 +25,16 @@
 ---
 ### 工具介绍
 这是一款高自由度的语言文件工具，它可以帮助开发者们更便捷的设置插件提示信息，也可以为服主们带来更直观的语言配置文件。  
-允许在 `TITLE、ACTION、JSON、MESSAGE` 四种类型中速快切换，而无需任何多余的代码。  
+允许在 `TITLE、ACTION、JSON、MESSAGE、SOUND(3.73)` 四种类型中速快切换，而无需任何多余的代码。  
   
 **开发者**:  
 ```java
+// 发送给玩家
 language2.get("MESSAGE").send(player);
+// 发送给后台
+language2.get("MESSAGE").console();
+// 全服
+language2.get("MESSAGE").broadcast();
 ```
   
 **服主**:  
@@ -100,6 +106,10 @@ MESSAGE-1: '这是单行的一般提示'
 MESSAGE-2: 
 - '这是多行的一般提示'
 - '允许多行!'
+MESSAGE-3: 
+- '[text]'
+- '这个类型注释是允许省略的'
+- '但是组合类型必须写'
 ```
   
 ##### Title
@@ -209,6 +219,24 @@ MESSAGE-2:
 点一下, 弯一年! 装备不花 [一分钱]
 ```
   
+##### Sound
+这种类型需要 `3.73` 版本才能使用，允许向玩家发送音效。  
+并允许和其他类型一起使用（3.73 版本新增多类型）。  
+
+示例1：
+```yaml
+MESSAGE:
+- '[text]'
+- '一般提示'
+- '[sound]'
+- 'BLOCK_ANVIL_USE-1-1'
+```
+玩家对话框看到的内容：
+```console
+一般提示
+```
+并且还会收到 `BLOCK_ANVIL_USE` 音效。
+  
 #### PlaceholderAPI
 **Lanuage2** 允许为每一条语言文件，单独配置是否启用 PlaceholderAPI。  
 不管是 `JSON` 还是 `TITLE` 都能完美支持。
@@ -217,8 +245,8 @@ MESSAGE-2:
 # 占位符注释可以追加到任何类型之后
 MESSAGE-1:
 # 语言类型注释
-# 占位符注释可以追加到任何类型之后
-- '[papi]'
+# 占位符注释需要追加到第一行类型末尾，不可单独写。
+- '[text][papi]'
 - '&f变量提示, 玩家名称: %player_name%'
   
 MESSAGE-2:
@@ -241,6 +269,7 @@ MESSAGE-2:
   21: JSON 语言类型识别异常
   30: 大标题不兼容当前版本服务器
   31: 动作栏不兼容当前版本服务器
+  40: 语言文件类型异常
 ```
 
 比如说你的 JSON 写成这个样子。
