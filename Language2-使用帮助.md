@@ -11,11 +11,12 @@
 + [服主帮助](#服主帮助)
   + [语言文件在哪](#语言文件在哪)
   + [语言文件类型](#语言文件类型)
-    + [Text](#text)
-    + [Title](#title)
-    + [Action](#action)
-    + [Json](#json)
-    + [Sound](#sound)
+    + [[text]](#text)
+    + [[title]](#title)
+    + [[action]](#action)
+    + [[json]](#json)
+    + [[sound]](#sound)
+    + [[book]](#book)
   + [PlaceholderAPI](#placeholderapi)
   + [错误代码](#错误代码)
 + [插件命令](#插件命令)
@@ -98,6 +99,7 @@ language2.reload("Language2_Copy");
 如果你的插件使用了 **Language2** 工具，那么你可以在 `"plugins/插件名/Language2"` 文件夹内找到相应的语言文件  
 ![](https://i.loli.net/2018/02/13/5a82d612c81b6.png)
   
+---
 #### 语言文件类型
 ##### Text
 这是一种最简单的语言文件类型，无需任何注释即可使用。
@@ -111,7 +113,7 @@ MESSAGE-3:
 - '这个类型注释是允许省略的'
 - '但是组合类型必须写'
 ```
-  
+---
 ##### Title
 这种类型为大标题信息，它允许你自定义淡入、淡出以及持续时间。
 ```yaml
@@ -139,7 +141,7 @@ MESSAGE-ALL:
 - '    subtitle: 小标题'
 - '    stay: 10|40|10'
 ```
-  
+---
 ##### Action
 这种类型为动作栏信息，它允许你自定义持续时间
 ```yaml
@@ -160,7 +162,7 @@ MESSAGE-ALL:
 - '    text: 动作栏提示'
 - '    repeat: 1'
 ```
-  
+---
 ##### Json
 这种类型为 Json 信息，它允许你自定义点击动作，展示内容等功能。  
 这个功能稍微有些复杂，如果你看不懂，把这个例子放到服务器里运行测试一下就会了。
@@ -218,7 +220,39 @@ MESSAGE-2:
 大家好, 我是 [渣渣辉] 我在 [贪玩蓝月] 等你。
 点一下, 弯一年! 装备不花 [一分钱]
 ```
-  
+可用变量类型：（该类型的参数与 BOOK 不同，请勿混淆）
+```yaml
+text: 悬浮文本
+# 示范
+EXAMPLE:
+- '测试'
+- '    text: 悬浮文本'
+
+command: 执行指令（由玩家执行）
+# 示范
+EXAMPLE:
+- '测试'
+- '    command: /say 666'
+
+suggest: 打印指令（将指令复制到对话框中）
+# 示范
+EXAMPLE:
+- '测试'
+- '    suggest: /say 按下回车发送'
+
+url: 打开连接（必须以 http:// 或 https:// 开头）
+# 示范
+EXAMPLE:
+- '测试'
+- '    url: http://www.mcbbs.net'
+
+item: 悬浮物品（参数为 TabooLib 保存的物品名称）
+# 示范
+EXAMPLE:
+- '测试'
+- '    showitem: KingAxe'
+```
+---
 ##### Sound
 这种类型需要 `3.73` 版本才能使用，允许向玩家发送音效。  
 并允许和其他类型一起使用（3.73 版本新增多类型）。  
@@ -226,9 +260,11 @@ MESSAGE-2:
 示例1：
 ```yaml
 MESSAGE:
+# 语言类型注释，缩进为 4 个空格，所有缩进内容皆可省略。
 - '[text]'
 - '一般提示'
 - '[sound]'
+# 音效提示，格式为 1.9+，可在 MinecraftWIKI 中获取。
 - 'BLOCK_ANVIL_USE-1-1'
 ```
 玩家对话框看到的内容：
@@ -236,7 +272,75 @@ MESSAGE:
 一般提示
 ```
 并且还会收到 `BLOCK_ANVIL_USE` 音效。
-  
+
+---
+##### Book
+这种类型需要 `3.76` 版本才能使用，用来向玩家发送书本界面。  
+因为内部构造器不同的缘故，所以这个会比 JSON 类型更加简单易懂。  
+
+示例1：
+```yaml
+BOOK-TEXT:
+# 书本类型注释
+- '[book]'
+- '书本单行文本'
+- '&4书本单行文本'
+- '&4&l书本单行文本'
+# 翻页注释。
+- '[page]'
+- '<@1>'
+- '<@1> | <@1> 单行重复变量'
+- '<@1> | <@2> 单行不同变量'
+# 书本内容变量，注意！所有变量必须写到 [book] 类型底部
+# 因为一旦检测到 "@option" 这几个关键字，便会停止书本内容的检测。
+- '@option:1'
+- '    text: 文本'
+- '    command: /say 执行命令1'
+- '    showtext: 显示文本1'
+- '@option:2'
+- '    text: 测试'
+- '    command: /say 执行命令2'
+- '    showtext: 显示文本2'
+```
+可用变量类型：（该类型的参数与 JSON 不同，请勿混淆）
+```yaml
+text: 展示文本
+# 示范
+EXAMPLE:
+- '@option:0'
+- '    text: 测试'
+
+command: 执行指令（由玩家执行）
+# 示范
+- '@option:0'
+- '    command: /say 666'
+
+suggest: 打印指令（将指令复制到对话框中）
+# 示范
+- '@option:0'
+- '    suggest: /say 按下回车发送'
+
+url: 打开连接（必须以 http:// 或 https:// 开头）
+# 示范
+- '@option:0'
+- '    url: http://www.mcbbs.net'
+
+page: 翻页（必须是数字）
+# 示范
+- '@option:0'
+- '    page: 1'
+
+showtext: 悬浮文字（鼠标放到展示文本上显示的内容）
+# 示范
+- '@option:0'
+- '    showtext: 这里是悬浮文字'
+
+showitem: 悬浮物品（参数为 TabooLib 保存的物品名称）
+# 示范
+- '@option:0'
+- '    showitem: KingAxe'
+```
+---
 #### PlaceholderAPI
 **Lanuage2** 允许为每一条语言文件，单独配置是否启用 PlaceholderAPI。  
 不管是 `JSON` 还是 `TITLE` 都能完美支持。
@@ -254,7 +358,7 @@ MESSAGE-2:
 - '    text: 动作栏提示，玩家 %player_name%'
 - '    repeat: 1'
 ```
-  
+---
 #### 错误代码
 你不用担心你的语言文件会无法生效，就算你填写的是 `TITLE` 类型，后台也能正常接收到文本提示。  
 而无需担心你写错类型导致无法发送信息，**Language2** 会根据你的语言文件反馈以下错误代码。
@@ -270,6 +374,8 @@ MESSAGE-2:
   30: 大标题不兼容当前版本服务器
   31: 动作栏不兼容当前版本服务器
   40: 语言文件类型异常
+  51: BOOK 语言类型识别异常
+  52: BOOK 语言类型 url 地址错误（http:// or https://）
 ```
 
 比如说你的 JSON 写成这个样子。
@@ -282,7 +388,6 @@ MESSAGE-1:
 ```console
 [<ERROR-20: MESSAGE-1>]
 ```
-  
 根据这些错误代码检查你的错误原因和错误地点
   
 ---
