@@ -1,4 +1,4 @@
-Welcome to the TabooLib wiki!
+欢迎使用 TabooLib v5!
 
 相比 4.x 版本的最大区别在于它是非插件版本，它不基于 Bukkit 的插件机制加载和运行。
 服主在使用时不需要再像之前的版本一样额外下载前置插件，新版更加便捷。
