@@ -31,7 +31,7 @@ public class ExamplePlugin extends Plugin {
 }
 ```
 
-**更简单第三方库下载**
+**更方便第三方库下载**
 ```java
 @Dependency(type = Dependency.Type.LIBRARY, maven = "org.scala-lang:scala-library:2.12.6")
 @Dependency(type = Dependency.Type.LIBRARY, maven = "org.jetbrains.kotlin:kotlin-stdlib:1.2.31")
@@ -48,7 +48,18 @@ public class ExampleListener extends Listener {
 }
 ```
 
-**更方便的配置文件加载**
+**更方便的调度器注册**
+```java
+public class ExamplePlugin extends Plugin {
+    
+    @TSchedule(period = 10)
+    static void run() {
+        // ...
+    }
+}
+```
+
+**更方便的配置文件创建**
 ```java
 public class ExamplePlugin extends Plugin {
     
@@ -57,7 +68,7 @@ public class ExamplePlugin extends Plugin {
 }
 ```
 
-**更简单的数据包操作**
+**更方便的数据包操作**
 ```java
 public class ExamplePlugin extends Plugin {
 
@@ -102,7 +113,7 @@ public class ExamplePlugin extends Plugin {
 }
 ```
 
-**更强大的版本转换工具**
+**更方便的版本转换**
 ```java
 public class SimpleAiSelector {
 
@@ -120,7 +131,7 @@ public class SimpleAiSelector {
 }
 ```
 
-**更强大的 AI 创建工具**
+**更方便的生物 AI 创建**
 ```java
 public class FollowAi extends SimpleAi {
 
