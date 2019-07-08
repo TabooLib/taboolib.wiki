@@ -131,47 +131,11 @@ public class SimpleAiSelector {
 }
 ```
 
-**更方便的生物 AI 创建**
-```java
-public class FollowAi extends SimpleAi {
+还有很多...
 
-    private Player owner;
-    private LivingEntity entity;
-    private double speed;
-    private double startDistance = 5;
-    private double stopDistance = 2;
-    private double teleportDistance = 10;
+MySQL  
+Pathfinder  
+Tellraw  
+NMS  
 
-    public FollowAi(Player owner, LivingEntity entity, double speed) {
-        this.owner = owner;
-        this.entity = entity;
-        this.speed = speed;
-    }
-
-    @Override
-    public boolean shouldExecute() {
-        return continueExecute();
-    }
-
-    @Override
-    public boolean continueExecute() {
-        return owner != null && owner.isOnline() && entity != null && entity.isValid();
-    }
-
-    @Override
-    public void startTask() {
-        updateTask();
-    }
-
-    @Override
-    public void updateTask() {
-        if (!entity.getWorld().equals(owner.getWorld()) || entity.getLocation().distance(owner.getLocation()) > teleportDistance) {
-            entity.teleport(owner.getLocation());
-        } else if (entity.getLocation().distance(owner.getLocation()) > stopDistance) {
-            SimpleAiSelector.getExecutor().navigationMove(entity, owner.getLocation(), speed);
-        }
-    }
-}
-```
-
-还有很多.
+**以 及 海 螺 的 超 级 无 敌 螺 旋 Scala 支 持**
