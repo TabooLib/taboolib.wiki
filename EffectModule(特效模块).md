@@ -2,11 +2,11 @@
 这个模块基本是我(Zoyn)在维护, 所以我就来写写这个粒子库里面都有些啥吧
 
 - [ParticleObject(粒子特效对象)](https://github.com/TabooLib/TabooLib/wiki/EffectModule(%E7%89%B9%E6%95%88%E6%A8%A1%E5%9D%97)#particleobject%E7%B2%92%E5%AD%90%E7%89%B9%E6%95%88%E5%AF%B9%E8%B1%A1)
-- [Projector(投影器)](https://github.com/602723113/ParticleLib/wiki/Projector(%E6%8A%95%E5%BD%B1%E5%99%A8))
-- [Coordinate(坐标器)](https://github.com/602723113/ParticleLib/wiki/Coordinate(%E5%9D%90%E6%A0%87%E5%99%A8))
-- [EquationRenderer(函数渲染器)](https://github.com/602723113/ParticleLib/wiki/EquationRenderer(%E5%87%BD%E6%95%B0%E6%B8%B2%E6%9F%93%E5%99%A8))
-- [BezierCurve(贝塞尔曲线)](https://github.com/602723113/ParticleLib/wiki/BezierCurve(%E8%B4%9D%E5%A1%9E%E5%B0%94%E6%9B%B2%E7%BA%BF))
-- [Matrix(矩阵)](https://github.com/602723113/ParticleLib/wiki/Matrix(%E7%9F%A9%E9%98%B5))
+- [Projector(投影器)](https://github.com/TabooLib/TabooLib/wiki/EffectModule(%E7%89%B9%E6%95%88%E6%A8%A1%E5%9D%97)#projector%E6%8A%95%E5%BD%B1%E5%99%A8)
+- [Coordinate(坐标器)](https://github.com/TabooLib/TabooLib/wiki/EffectModule(%E7%89%B9%E6%95%88%E6%A8%A1%E5%9D%97)#coordinate%E5%9D%90%E6%A0%87%E5%99%A8)
+- [EquationRenderer(函数渲染器)](https://github.com/TabooLib/TabooLib/wiki/EffectModule(%E7%89%B9%E6%95%88%E6%A8%A1%E5%9D%97)#equationrenderer%E5%87%BD%E6%95%B0%E6%B8%B2%E6%9F%93%E5%99%A8)
+- [BezierCurve(贝塞尔曲线)](https://github.com/TabooLib/TabooLib/wiki/EffectModule(%E7%89%B9%E6%95%88%E6%A8%A1%E5%9D%97)#beziercurve%E8%B4%9D%E5%A1%9E%E5%B0%94%E6%9B%B2%E7%BA%BF)
+- [Matrix(矩阵)](https://github.com/TabooLib/TabooLib/wiki/EffectModule(%E7%89%B9%E6%95%88%E6%A8%A1%E5%9D%97)#matrix%E7%9F%A9%E9%98%B5)
 # ParticleObject(粒子特效对象)
 ## 首先要说的
 基本上所有的**特效类**都已经继承了 ParticleObject 这个类, 首先来说介绍一下这个类的几个自带的方法
@@ -157,5 +157,48 @@ astroid.setRadius(3D);
 ## 一些例子
 # Coordinate(坐标器)
 # EquationRenderer(函数渲染器)
+## 如何使用
+函数渲染器是特效模块里的一个可用于教学的功能，主要是用于渲染出函数的图像，详情内容可以看下方的例子代码
+## 一些例子
+### 一个抛物线
+渲染一个 ```f(x) = x²``` 的函数
+```java
+GeneralEquationRenderer renderer = new GeneralEquationRenderer(player.getLocation(), x -> {
+    return Math.pow(x, 2);
+});
+renderer.alwaysShowAsync();
+```
+## 参数方程渲染器
+参数方程主要是利用第三个变量t来同时表示x和y
+看到下面的例子主要是这个渲染这个函数
+{ x = 2*(cost)³
+{ y = 2*(sint)³
+t的范围都可以在构造器中自行设定，详情可以翻代码
+```java
+ParametricEquationRenderer renderer = new ParametricEquationRenderer(player.getLocation(), t -> 2 * Math.pow(Math.cos(t), 3), t -> 2 * Math.pow(Math.sin(t), 3));
+renderer.alwaysShowAsync();
+```
+### 利用参数方程渲染器来绘制圆
+```java
+ParametricEquationRenderer renderer = new ParametricEquationRenderer(player.getLocation(), Math::cos, Math::sin);
+renderer.setDt(30);
+renderer.alwaysShowAsync();
+```
+上面的公式在数学上其实就是
+```
+{ x = cost
+{ y = sint
+```
+上方的setDt, 则是设置 t每次增加的量即增量, 回到这道题来说则是角度数(angle)
+
+## 极坐标方程渲染器
+就直接用就好了,原理就是通过给定的 θ 来计算 ρ  
+之后再还原回x和y就行
+```java
+PolarEquationRenderer renderer1 = new PolarEquationRenderer(player.getLocation(), theta -> {
+    return 1.5 * Math.sin(2 * theta);
+});
+renderer1.alwaysShowAsync();
+```
 # BezierCurve(贝塞尔曲线)
 # Matrix(矩阵)
