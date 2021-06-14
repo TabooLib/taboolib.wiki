@@ -169,11 +169,13 @@ GeneralEquationRenderer renderer = new GeneralEquationRenderer(player.getLocatio
 renderer.alwaysShowAsync();
 ```
 ## 参数方程渲染器
-参数方程主要是利用第三个变量t来同时表示x和y
-看到下面的例子主要是这个渲染这个函数
+参数方程主要是利用第三个变量t来同时表示x和y  
+看到下面的例子主要是这个渲染这个函数  
+```
 { x = 2*(cost)³
 { y = 2*(sint)³
-t的范围都可以在构造器中自行设定，详情可以翻代码
+```
+t的范围都可以在构造器中自行设定，详情可以翻代码  
 ```java
 ParametricEquationRenderer renderer = new ParametricEquationRenderer(player.getLocation(), t -> 2 * Math.pow(Math.cos(t), 3), t -> 2 * Math.pow(Math.sin(t), 3));
 renderer.alwaysShowAsync();
