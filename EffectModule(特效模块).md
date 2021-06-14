@@ -153,9 +153,14 @@ astroid.setRadius(3D);
 
 # Projector(投影器)
 ## 关于投影器
+// TODO
 ## 如何使用
+// TODO
 ## 一些例子
+// TODO
 # Coordinate(坐标器)
+// TODO
+
 # EquationRenderer(函数渲染器)
 ## 如何使用
 函数渲染器是特效模块里的一个可用于教学的功能，主要是用于渲染出函数的图像，详情内容可以看下方的例子代码
@@ -229,3 +234,9 @@ threeRank.alwaysShowAsync();
 ```
 ![ThreeRankBezier.png](https://i.loli.net/2020/11/02/d5gBwLJzlsPyAe6.png)
 # Matrix(矩阵)
+## 基本概念
+// TODO
+## 基本使用
+// TODO
+## 制作你的矩阵
+// TODO
