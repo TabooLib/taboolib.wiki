@@ -24,14 +24,14 @@
 
 ## 特效列表
 ### 基础特效
-- [Line(线)](https://github.com/602723113/ParticleLib/wiki/ParticleObject-(%E7%B2%92%E5%AD%90%E7%89%B9%E6%95%88%E5%AF%B9%E8%B1%A1)#line%E7%BA%BF)
-- [Arc(弧)](https://github.com/602723113/ParticleLib/wiki/ParticleObject-(%E7%B2%92%E5%AD%90%E7%89%B9%E6%95%88%E5%AF%B9%E8%B1%A1)#arc%E5%BC%A7)
-- [Ray(射线)](https://github.com/602723113/ParticleLib/wiki/ParticleObject-(%E7%B2%92%E5%AD%90%E7%89%B9%E6%95%88%E5%AF%B9%E8%B1%A1)#ray%E5%B0%84%E7%BA%BF)
+- [Line(线)](https://github.com/TabooLib/TabooLib/wiki/EffectModule(%E7%89%B9%E6%95%88%E6%A8%A1%E5%9D%97)#line%E7%BA%BF)
+- [Arc(弧)](https://github.com/TabooLib/TabooLib/wiki/EffectModule(%E7%89%B9%E6%95%88%E6%A8%A1%E5%9D%97)#line%E7%BA%BF)
+- [Ray(射线)](https://github.com/TabooLib/TabooLib/wiki/EffectModule(%E7%89%B9%E6%95%88%E6%A8%A1%E5%9D%97)#line%E7%BA%BF)
 ### 一般特效
-- [Circle(圆)](https://github.com/602723113/ParticleLib/wiki/ParticleObject-(%E7%B2%92%E5%AD%90%E7%89%B9%E6%95%88%E5%AF%B9%E8%B1%A1)#circle%E5%9C%86)
-- [Sphere(球)](https://github.com/602723113/ParticleLib/wiki/ParticleObject-(%E7%B2%92%E5%AD%90%E7%89%B9%E6%95%88%E5%AF%B9%E8%B1%A1)#sphere%E7%90%83)
-- [Polygon(多边形)](https://github.com/602723113/ParticleLib/wiki/ParticleObject-(%E7%B2%92%E5%AD%90%E7%89%B9%E6%95%88%E5%AF%B9%E8%B1%A1)#polygon%E5%A4%9A%E8%BE%B9%E5%BD%A2)
-- [Astroid(星形线)](https://github.com/602723113/ParticleLib/wiki/ParticleObject-(%E7%B2%92%E5%AD%90%E7%89%B9%E6%95%88%E5%AF%B9%E8%B1%A1)#astroid%E6%98%9F%E5%BD%A2%E7%BA%BF)
+- [Circle(圆)](https://github.com/TabooLib/TabooLib/wiki/EffectModule(%E7%89%B9%E6%95%88%E6%A8%A1%E5%9D%97)#circle%E5%9C%86)
+- [Sphere(球)](https://github.com/TabooLib/TabooLib/wiki/EffectModule(%E7%89%B9%E6%95%88%E6%A8%A1%E5%9D%97)#sphere%E7%90%83)
+- [Polygon(多边形)](https://github.com/TabooLib/TabooLib/wiki/EffectModule(%E7%89%B9%E6%95%88%E6%A8%A1%E5%9D%97)#polygon%E5%A4%9A%E8%BE%B9%E5%BD%A2)
+- [Astroid(星形线)](https://github.com/TabooLib/TabooLib/wiki/EffectModule(%E7%89%B9%E6%95%88%E6%A8%A1%E5%9D%97)#astroid%E6%98%9F%E5%BD%A2%E7%BA%BF)
 
 ## 基础特效
 ### Line(线)
